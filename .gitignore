@@ -5,3 +5,6 @@ public/uploads/
 server-data.json
 *.log
 .env
+
+# 音频库由部署方自行准备，仓库内不分发任何音频素材
+/Audio/
