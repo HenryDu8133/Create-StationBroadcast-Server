@@ -1,0 +1,34 @@
+{
+  "name": "create-stationbroadcast-server",
+  "version": "1.0.0",
+  "description": "Create-StationBroadcast 模组的云端音频服务器：音频库清单同步、TTS 语音生成、车站/线路名称映射与广播触发",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "minecraft",
+    "create-mod",
+    "station-broadcast",
+    "audio-server",
+    "tts",
+    "express"
+  ],
+  "author": "Henry_Du",
+  "license": "MIT",
+  "type": "commonjs",
+  "dependencies": {
+    "body-parser": "^2.2.2",
+    "dfpwm": "^1.2.2",
+    "ejs": "^4.0.1",
+    "express": "^5.2.1",
+    "https-proxy-agent": "^5.0.1",
+    "multer": "^2.0.2",
+    "node-fetch": "^3.3.2",
+    "opencc-js": "^1.4.2",
+    "socks-proxy-agent": "^9.0.0",
+    "undici": "^7.24.6",
+    "wavefile": "^11.0.0",
+    "ws": "^8.19.0"
+  }
+}

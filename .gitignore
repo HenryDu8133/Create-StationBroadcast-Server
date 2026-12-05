@@ -1,0 +1,7 @@
+node_modules/
+tmp/
+temp-broadcast/
+public/uploads/
+server-data.json
+*.log
+.env
