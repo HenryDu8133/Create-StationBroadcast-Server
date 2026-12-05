@@ -1,0 +1,110 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  smoke-test:
+    name: Smoke Test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Start server
+        env:
+          PORT: '8999'
+        run: |
+          node server.js > server.log 2>&1 &
+          echo $! > server.pid
+
+      - name: Wait for server to be ready
+        run: |
+          for i in $(seq 1 30); do
+            if curl -sf "http://127.0.0.1:8999/api/ui-config" -o /dev/null; then
+              echo "Server is up after ${i}s"
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "::error::Server did not become ready in time"
+          cat server.log
+          exit 1
+
+      - name: Smoke test HTTP endpoints
+        run: |
+          set -euo pipefail
+          BASE="http://127.0.0.1:8999"
+
+          check_status() {
+            local path="$1"
+            local code
+            code=$(curl -s -o /dev/null -w "%{http_code}" "${BASE}${path}")
+            if [ "$code" = "200" ]; then
+              echo "OK   ${code}  ${path}"
+            else
+              echo "FAIL ${code}  ${path}"
+              cat server.log
+              exit 1
+            fi
+          }
+
+          # 管理台页面
+          check_status "/"
+          check_status "/generator.html"
+          check_status "/tempbroadcast.html"
+          check_status "/music.html"
+          check_status "/listmanager.html"
+          check_status "/infoboard.html"
+          # 共享静态资源
+          check_status "/ui.css"
+          check_status "/ui.js"
+          # 主要 API
+          check_status "/api/ui-config"
+          check_status "/api/stations"
+          check_status "/api/files"
+          check_status "/api/music/tracks"
+
+      - name: Verify API payloads and UI wiring
+        run: |
+          set -euo pipefail
+          BASE="http://127.0.0.1:8999"
+
+          # /api/files 应返回 files 数组
+          curl -sf "${BASE}/api/files" | node -e '
+            let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{
+              const j=JSON.parse(s);
+              if(!Array.isArray(j.files)){console.error("files is not an array");process.exit(1);}
+              console.log("files count:",j.files.length);
+            });'
+
+          # 首页应包含统一导航与共享样式引用
+          curl -sf "${BASE}/" | grep -q 'class="appnav"' && echo "index has appnav" || { echo "missing appnav in index.html"; exit 1; }
+          curl -sf "${BASE}/" | grep -q '/ui.css' && echo "index references ui.css" || { echo "missing ui.css reference"; exit 1; }
+
+      - name: Show server log
+        if: always()
+        run: |
+          echo "----- server.log -----"
+          cat server.log || true
+
+      - name: Stop server
+        if: always()
+        run: |
+          if [ -f server.pid ]; then
+            kill "$(cat server.pid)" 2>/dev/null || true
+          fi

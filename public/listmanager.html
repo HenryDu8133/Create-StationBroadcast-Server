@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>list.txt Manager</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/ui.css">
+  <script src="/ui.js" defer></script>
   <style>
     :root {
       --bg-body: #09090b;
@@ -388,6 +390,17 @@
 </head>
 <body>
   <div class="layout-wrapper">
+    <nav class="appnav">
+      <a class="brand" href="/index.html"><span class="dot"></span>车站广播系统 · 云服务台</a>
+      <div class="nav-links">
+        <a class="nav-link" href="/index.html">控制台</a>
+        <a class="nav-link" href="/generator.html">广播生成</a>
+        <a class="nav-link" href="/tempbroadcast.html">临时广播</a>
+        <a class="nav-link" href="/music.html">音乐播放</a>
+        <a class="nav-link active" href="/listmanager.html">list.txt</a>
+        <a class="nav-link" href="/infoboard.html">信息板</a>
+      </div>
+    </nav>
     <div class="header">
       <h2>list.txt 管理</h2>
       <div class="header-actions">

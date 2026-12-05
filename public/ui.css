@@ -1,0 +1,261 @@
+/* CloudServer 管理台共享样式：统一设计变量、顶部导航与通用组件。
+   各页面在 <head> 中于本文件之后引入自己的 <style>，页面内同名规则会覆盖本文件。 */
+
+:root {
+    --bg-body: #09090b;
+    --bg-panel: #121214;
+    --bg-input: #09090b;
+    --bg-hover: #27272a;
+    --bg-border: #27272a;
+    --text-primary: #f4f4f5;
+    --text-muted: #a1a1aa;
+    --accent: #fafafa;
+    --danger: #ef4444;
+    --success: #10b981;
+    --warning: #f59e0b;
+    --radius: 8px;
+    --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    --ring-color: rgba(255, 255, 255, 0.2);
+}
+
+/* --- 顶部导航 --- */
+.appnav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    width: 100%;
+    padding: 10px 14px;
+    background: rgba(18, 18, 20, 0.85);
+    border: 1px solid var(--bg-border);
+    border-radius: var(--radius);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+}
+
+.appnav .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.appnav .brand .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--success);
+    box-shadow: 0 0 8px rgba(16, 185, 129, 0.5);
+    flex-shrink: 0;
+}
+
+.appnav .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+}
+
+.appnav .nav-link {
+    padding: 7px 12px;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.appnav .nav-link:hover {
+    background: var(--bg-hover);
+    color: var(--text-primary);
+}
+
+.appnav .nav-link.active {
+    background: var(--bg-hover);
+    border-color: var(--bg-border);
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+/* --- 按钮（页面内定义会覆盖，这里作为兜底与统一基类） --- */
+.ui-btn,
+.btn {
+    font-family: var(--font-ui);
+}
+
+.btn.is-busy,
+.ui-btn.is-busy {
+    opacity: 0.7;
+    cursor: progress;
+}
+
+/* --- 徽标状态点 --- */
+.ui-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--bg-border);
+    flex-shrink: 0;
+}
+
+.ui-dot.online {
+    background: var(--success);
+    box-shadow: 0 0 8px rgba(16, 185, 129, 0.4);
+}
+
+.ui-dot.offline {
+    background: var(--danger);
+}
+
+.ui-dot.warn {
+    background: var(--warning);
+}
+
+/* --- 空状态 --- */
+.ui-empty {
+    padding: 32px 20px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    font-style: italic;
+}
+
+/* --- 轻量加载指示 --- */
+.ui-spinner {
+    width: 14px;
+    height: 14px;
+    border: 2px solid currentColor;
+    border-top-color: transparent;
+    border-radius: 50%;
+    display: inline-block;
+    vertical-align: -2px;
+    animation: ui-spin 0.7s linear infinite;
+}
+
+@keyframes ui-spin {
+    to { transform: rotate(360deg); }
+}
+
+/* --- 统一 Toast（页面未自定义时生效） --- */
+.toast-container {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    pointer-events: none;
+}
+
+.toast {
+    pointer-events: auto;
+    min-width: 260px;
+    max-width: 360px;
+    background: var(--bg-panel);
+    border: 1px solid var(--bg-border);
+    border-left: 3px solid var(--text-muted);
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    color: var(--text-primary);
+    font-size: 0.85rem;
+    line-height: 1.45;
+    animation: ui-toast-in 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.toast.success { border-left-color: var(--success); }
+.toast.warn { border-left-color: var(--warning); }
+.toast.error { border-left-color: var(--danger); }
+.toast.info { border-left-color: #3b82f6; }
+
+.toast.hide {
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+@keyframes ui-toast-in {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- 可访问性 --- */
+:focus-visible {
+    outline: 2px solid var(--ring-color);
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+    }
+}
+
+/* --- 滚动条统一 --- */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--bg-hover);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #52525b;
+}
+
+/* --- 窄屏适配 --- */
+@media (max-width: 720px) {
+    .appnav {
+        padding: 8px 10px;
+    }
+
+    .appnav .brand {
+        font-size: 0.88rem;
+    }
+
+    .appnav .nav-links {
+        width: 100%;
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        padding-bottom: 2px;
+    }
+
+    .appnav .nav-link {
+        padding: 6px 10px;
+        font-size: 0.8rem;
+    }
+
+    .toast-container {
+        left: 10px;
+        right: 10px;
+        bottom: 10px;
+    }
+
+    .toast {
+        min-width: 0;
+        max-width: none;
+        width: 100%;
+    }
+}

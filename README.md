@@ -1,5 +1,7 @@
 # Create-StationBroadcast Server
 
+[![CI](https://github.com/HenryDu8133/Create-StationBroadcast-Server/actions/workflows/ci.yml/badge.svg)](https://github.com/HenryDu8133/Create-StationBroadcast-Server/actions/workflows/ci.yml)
+
 **简体中文** | [English](#english-documentation)
 
 `Create-StationBroadcast`（Minecraft NeoForge 铁路广播模组）的**云端音频服务器**。
@@ -189,6 +191,16 @@ npm start            # 等价于 node server.js，默认监听 8999
 ```bash
 npm install -g pm2
 pm2 start ecosystem.config.js
+```
+
+## 持续集成
+
+仓库内置 GitHub Actions 冒烟测试（[`.github/workflows/ci.yml`](./.github/workflows/ci.yml)）：在 `main` 分支的 push 与 PR 上自动执行 `npm install`、启动服务，并校验管理台页面、共享静态资源与主要 API 均可正常访问。可在本地复现相同流程：
+
+```bash
+npm install
+PORT=8999 node server.js &
+curl -sf http://127.0.0.1:8999/api/ui-config
 ```
 
 ## 许可
@@ -387,6 +399,16 @@ Admin / front-end:
 ```bash
 npm install -g pm2
 pm2 start ecosystem.config.js
+```
+
+## Continuous Integration
+
+The repo ships a GitHub Actions smoke test ([`.github/workflows/ci.yml`](./.github/workflows/ci.yml)): on every push / PR to `main` it runs `npm install`, starts the server, and verifies the admin pages, shared static assets and main API endpoints are reachable. Reproduce it locally with:
+
+```bash
+npm install
+PORT=8999 node server.js &
+curl -sf http://127.0.0.1:8999/api/ui-config
 ```
 
 ## License
